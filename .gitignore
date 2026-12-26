@@ -2,3 +2,4 @@ inventory.json
 __pycache__/
 .pytest_cache
 low_stock.csv
+transaction.json
