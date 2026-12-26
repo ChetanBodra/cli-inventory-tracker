@@ -61,3 +61,12 @@ def save(stock,path=DATA_FILE):
     temp =path.with_suffix(".tmp")
     temp.write_text(json.dumps(stock,indent = 2),encoding="utf-8")
     temp.replace(path)
+
+
+#Handle bad input
+def ask_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Please enter a whole number.")
