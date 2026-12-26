@@ -17,3 +17,12 @@ def add_item(stock,name,qty,reorder_level):
     stock[name]={"qty":qty,"reorder_level":reorder_level}
 
 
+#Function to show item in stocks
+def show(item):
+    if not item:
+        print("No items.")
+        return
+    print(f"{"Item":<20}{'Qty':>8}{"Reorder at"}:>12")
+    for name,info in sorted(item.items()):
+        flag = " Low" if info["qty"]<=info[reorder_level] else""
+        print(f"{"name":<20}{info["qty"]:>8}{info["reorder_level"]:>12}{flag}")
