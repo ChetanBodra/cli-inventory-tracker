@@ -77,12 +77,24 @@ def ask_int(prompt):
 def low_stock(stock):
     return{n:i for n,i in stock.items() if i["qty"]<=i["reorder_level"]}
 
+
+#Delete Items
+
+def del_item(stock,item):
+    item =item.strip().lower()
+    if item not in stock:
+        raise ValueError(f"'{item}' not found.")
+    del stock[item]
+
+    
+    
+
 #Building main part
 
 def main():
     stock =load()
     while True:
-        print("\n1.Add 2.Update 3.Search 4.List 5.Low stock 0.Exit")
+        print("\n1.Add 2.Update 3.Search 4.List 5.Low stock 6.Delete Stock 0.Exit")
         choice = input("Choose: ").strip()
         try:
             if choice =="1":
@@ -102,6 +114,11 @@ def main():
                 show(stock)
             elif choice =="5":
                 show(low_stock(stock))
+            elif choice =="6":
+                item =input("Stock to delete: ")
+                del_item(stock,item)
+                save(stock)
+                print(f"Deleted {item}.")
             elif choice =="0":
                 break
             else:
