@@ -51,7 +51,7 @@ def load(path=DATA_FILE):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except(FileNotFoundError):
-        return {}
+        return{}
     except json.JSONDecodeError:
         raise SystemExit(f"{path} is damaged. Fix it or rename i, then retry.")
 
@@ -70,3 +70,48 @@ def ask_int(prompt):
             return int(input(prompt))
         except ValueError:
             print("Please enter a whole number.")
+
+
+#Low Stock Alert
+def low_stock(stock):
+    return{n:i for n,i in stock.items() if i["qty"]<=i["reorder_level"]}
+
+#Building main part
+
+def main():
+    stock =load()
+    while True:
+        print("\n1.Add 2.Update 3.Search 4.List 5.Low stock 0.Exit")
+        choice = input("Choose: ").strip()
+        try:
+            if choice =="1":
+                name =input("Name: ")
+                add_item(stock,name,ask_int("Quantity: "),ask_int("Reorder Level: "))
+            elif choice =="2":
+                name =input("Name: ")
+                update_qty(stock,name,ask_int("Change (+in/-out): "))
+                save(stock)
+                show(search(stock,name))
+            elif choice =="3":
+                show(search(stock,input("Search: ")))
+            elif choice =="4":
+                show(stock)
+            elif choice =="5":
+                show(low_stock(stock))
+            elif choice =="0":
+                break
+            else:
+                print("Invalid choice.")
+        except ValueError as error:
+            print(f"Error {error}")
+        except OSError as error:
+            print(f"Could not save {error}")
+            stock =load()
+
+
+
+if __name__ =="__main__":
+    try:
+        main()
+    except(KeyboardInterrupt,EOFError):
+        print("\nBye.")
