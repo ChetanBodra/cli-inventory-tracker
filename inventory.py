@@ -37,3 +37,9 @@ def update_qty(stock,name,change):
     if new_qty <0:
         raise ValueError(f"Only {stock[name]["qty"]} in stock.")
     stock[name]["qty"] =new_qty
+
+#Function to search item
+
+def search(stock,term):
+    term = term.strip().lower()
+    return {n: i for n, i in stock.items() if term in n}
