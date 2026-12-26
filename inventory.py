@@ -13,8 +13,12 @@ def add_item(stock,name,qty,reorder_level):
         raise ValueError('Name cannot be empty.')
     if name in stock:
         raise ValueError(f"'{name}' already exists. Use update.")
-    if qty <0:
+    if qty <0 or reorder_level<0:
         raise ValueError("Numbers cannot be negative.")
+    if not isinstance(qty,int) or isinstance(qty,bool): #Added to validate input data
+        raise ValueError("Qunatity should be whole number")
+    if not isinstance(reorder_level,int) or isinstance(reorder_level,bool): #Added to validate input data
+        raise ValueError("Reorder level should be whole number")
     stock[name]={"qty":qty,"reorder_level":reorder_level}
 
 
@@ -35,9 +39,12 @@ def update_qty(stock,name,change):
     name =name.strip().lower()
     if name not in stock:
         raise ValueError(f"'{name}' not found.")
+    if not isinstance(change,int) or isinstance(change,bool): #Added to validate input data
+        raise ValueError("Qunatity should be whole number")
     new_qty = stock[name]["qty"] + change
     if new_qty <0:
         raise ValueError(f"Only {stock[name]["qty"]} in stock.")
+    
     stock[name]["qty"] =new_qty
 
 #Function to search item
@@ -99,6 +106,8 @@ def export_low_stock(stock ,path = Path("low_stock.csv")):
         for name,info in sorted(items.items()):
             writer.writerow([name,info["qty"],info['reorder_level']])
     return path
+
+
 
 #Building main part
 
