@@ -7,7 +7,7 @@ stock = {"bolt":{"qty":5,"reorder_level":10}}
 #Function to add item to stocks
 
 def add_item(stock,name,qty,reorder_level):
-    name =name.strip.lower()
+    name =name.strip().lower()
     if not name:
         raise ValueError('Name cannot be empty.')
     if name in stock:
@@ -26,3 +26,14 @@ def show(item):
     for name,info in sorted(item.items()):
         flag = " Low" if info["qty"]<=info[reorder_level] else""
         print(f"{"name":<20}{info["qty"]:>8}{info["reorder_level"]:>12}{flag}")
+
+#Function to update the quantity
+
+def update_qty(stock,name,change):
+    name =name.strip().lower()
+    if name not in stock:
+        raise ValueError(f"'{name}' not found.")
+    new_qty = stock[name]["qty"] + change
+    if new_qty <0:
+        raise ValueError(f"Only {stock[name]["qty"]} in stock.")
+    stock[name]["qty"] =new_qty
