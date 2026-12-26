@@ -209,6 +209,36 @@ def show_history(transactions,item_name=None):
 
 
 
+#Export transaction history to CSV
+def export_transcations(
+    transcations,
+    path = Path("transactions.csv")
+):
+    if not transcations:
+        raise ValueError("No transaction history to export.")
+    with path.open("w",newline="",encoding="UTF-8") as file:
+        writer =csv.writer(file)
+        writer.writerow([
+            "Item",
+            "Transaction Type",
+            "Change",
+            "Previous Quantity",
+            "New Quantity",
+            "Date & Time",
+            "Note"   
+        ])
+        for t in transcations:
+            writer.writerow([
+                t["item"],
+                t["type"],
+                t["change"],
+                t["previous_qty"],
+                t["new_qty"],
+                t["date"],
+                t["note"]
+            ])
+        return path
+
 #Building main part
 
 def main():
@@ -218,7 +248,7 @@ def main():
         print(
             "\n1.Add 2.Update 3.Search 4.List "
             "5.Low stock 6.Delete Stock "
-            "7.Export Low Stock 8.Transaction history "
+            "7.Export Low Stock 8.Transaction history 9.Export Transactions "
             "0.Exit")
         choice = input("Choose: ").strip()
         try:
@@ -258,6 +288,9 @@ def main():
             elif choice == "8":
                 item =input("Enter item name (leave empty for all) : ")
                 show_history(transcations,item if item.strip() else None)
+            elif choice == "9":
+                file_path = export_transcations(transcations)
+                print(f"Transaction history exported successfully to {file_path}")
             elif choice =="0":
                 break
             else:
