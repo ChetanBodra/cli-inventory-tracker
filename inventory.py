@@ -54,3 +54,10 @@ def load(path=DATA_FILE):
         return {}
     except json.JSONDecodeError:
         raise SystemExit(f"{path} is damaged. Fix it or rename i, then retry.")
+
+#Function to save file
+
+def save(stock,path=DATA_FILE):
+    temp =path.with_suffix(".tmp")
+    temp.write_text(json.dumps(stock,indent = 2),encoding="utf-8")
+    temp.replace(path)
