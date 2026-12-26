@@ -22,10 +22,11 @@ def show(item):
     if not item:
         print("No items.")
         return
-    print(f"{"Item":<20}{'Qty':>8}{"Reorder at"}:>12")
+    print(f"{"Item":<20}{'Qty':>8}{"Reorder at":>12}")
     for name,info in sorted(item.items()):
-        flag = " Low" if info["qty"]<=info[reorder_level] else""
-        print(f"{"name":<20}{info["qty"]:>8}{info["reorder_level"]:>12}{flag}")
+        flag = " Low" if info["qty"]<=info["reorder_level"] else""
+        
+        print(f"{name:<20}{info["qty"]:>8}{info["reorder_level"]:>12}{flag}")
 
 #Function to update the quantity
 
@@ -87,6 +88,9 @@ def main():
             if choice =="1":
                 name =input("Name: ")
                 add_item(stock,name,ask_int("Quantity: "),ask_int("Reorder Level: "))
+                save(stock)
+                print("Added")
+                show(search(stock,name))
             elif choice =="2":
                 name =input("Name: ")
                 update_qty(stock,name,ask_int("Change (+in/-out): "))
