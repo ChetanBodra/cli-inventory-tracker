@@ -43,3 +43,14 @@ def update_qty(stock,name,change):
 def search(stock,term):
     term = term.strip().lower()
     return {n: i for n, i in stock.items() if term in n}
+
+
+
+#Function to load file
+def load(path=DATA_FILE):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except(FileNotFoundError):
+        return {}
+    except json.JSONDecodeError:
+        raise SystemExit(f"{path} is damaged. Fix it or rename i, then retry.")
