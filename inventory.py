@@ -1,4 +1,5 @@
 import json
+import csv
 from pathlib import Path
 DATA_FILE = Path('inventory.json')
 stock = {"bolt":{"qty":5,"reorder_level":10}}
@@ -86,15 +87,25 @@ def del_item(stock,item):
         raise ValueError(f"'{item}' not found.")
     del stock[item]
 
-    
-    
+#Export Low Stock Detail
+
+def export_low_stock(stock ,path = Path("low_stock.csv")):
+    items =low_stock(stock)
+    if not items:
+        raise ValueError("No low stock items to export.")
+    with path.open("w",newline="",encoding="UTF-8") as file:
+        writer =csv.writer(file)
+        writer.writerow(["Item","Qty","Reorder Level"])
+        for name,info in sorted(items.items()):
+            writer.writerow([name,info["qty"],info['reorder_level']])
+    return path
 
 #Building main part
 
 def main():
     stock =load()
     while True:
-        print("\n1.Add 2.Update 3.Search 4.List 5.Low stock 6.Delete Stock 0.Exit")
+        print("\n1.Add 2.Update 3.Search 4.List 5.Low stock 6.Delete Stock 7.Export Low Stock 0.Exit")
         choice = input("Choose: ").strip()
         try:
             if choice =="1":
@@ -119,6 +130,9 @@ def main():
                 del_item(stock,item)
                 save(stock)
                 print(f"Deleted {item}.")
+            elif choice =="7":
+                export_low_stock(stock)
+                print("Export Completed")
             elif choice =="0":
                 break
             else:

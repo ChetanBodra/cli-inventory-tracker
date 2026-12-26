@@ -44,7 +44,8 @@ bolt                       5          10 Low
 * **`3. Search`** — Displays all items matching your search term.
 * **`4. List`** — Displays all items sorted alphabetically.
 * **`5. Low stock`** — Displays only items where `Qty <= Reorder at`.
-* **`5. Delete Stock`** — Delete the item present in the stock.
+* **`6. Delete Stock`** — Delete the item present in the stock.
+* **`7. Export Low Stock`** — Export low stock in CSV file.
 * **`0. Exit`** — Exits the program safely (also supports `Ctrl+C`).
 
 ## Data Storage
