@@ -4,3 +4,4 @@ __pycache__/
 low_stock.csv
 transaction.json
 transactions.csv
+.env
