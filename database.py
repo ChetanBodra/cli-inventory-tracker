@@ -9,7 +9,7 @@ def get_connection():
     missing =[key for key in required if not os.getenv(key)]
     if missing:
         raise ValueError(
-            f"Missing database configuration:{', ',join(missing)}"
+            f"Missing database configuration:{', '.join(missing)}"
         )
     return psycopg.connect(
         host =os.getenv("DB_HOST"),
